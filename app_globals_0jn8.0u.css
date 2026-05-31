@@ -1,0 +1,39 @@
+@import "https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@300;400&family=DM+Sans:wght@300;400;500&display=swap";
+/* [project]/app/globals.css [app-client] (css) */
+*, :before, :after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  color: #f5ede0;
+  -webkit-font-smoothing: antialiased;
+  background: #0a0704;
+  font-family: DM Sans, sans-serif;
+  overflow-x: hidden;
+}
+
+::selection {
+  color: #f5ede0;
+  background: #e8a04a4d;
+}
+
+::-webkit-scrollbar {
+  width: 4px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0704;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #e8a04a59;
+  border-radius: 2px;
+}
+
+/*# sourceMappingURL=app_globals_0jn8.0u.css.map*/

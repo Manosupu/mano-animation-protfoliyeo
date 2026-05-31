@@ -1,36 +1,70 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# which-typed-array <sup>[![Version Badge][npm-version-svg]][package-url]</sup>
 
-## Getting Started
+[![github actions][actions-image]][actions-url]
+[![coverage][codecov-image]][codecov-url]
+[![dependency status][deps-svg]][deps-url]
+[![dev dependency status][dev-deps-svg]][dev-deps-url]
+[![License][license-image]][license-url]
+[![Downloads][downloads-image]][downloads-url]
 
-First, run the development server:
+[![npm badge][npm-badge-png]][package-url]
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+Which kind of Typed Array is this JavaScript value? Works cross-realm, without `instanceof`, and despite Symbol.toStringTag.
+
+## Example
+
+```js
+var whichTypedArray = require('which-typed-array');
+var assert = require('assert');
+
+assert.equal(false, whichTypedArray(undefined));
+assert.equal(false, whichTypedArray(null));
+assert.equal(false, whichTypedArray(false));
+assert.equal(false, whichTypedArray(true));
+assert.equal(false, whichTypedArray([]));
+assert.equal(false, whichTypedArray({}));
+assert.equal(false, whichTypedArray(/a/g));
+assert.equal(false, whichTypedArray(new RegExp('a', 'g')));
+assert.equal(false, whichTypedArray(new Date()));
+assert.equal(false, whichTypedArray(42));
+assert.equal(false, whichTypedArray(NaN));
+assert.equal(false, whichTypedArray(Infinity));
+assert.equal(false, whichTypedArray(new Number(42)));
+assert.equal(false, whichTypedArray('foo'));
+assert.equal(false, whichTypedArray(Object('foo')));
+assert.equal(false, whichTypedArray(function () {}));
+assert.equal(false, whichTypedArray(function* () {}));
+assert.equal(false, whichTypedArray(x => x * x));
+assert.equal(false, whichTypedArray([]));
+
+assert.equal('Int8Array', whichTypedArray(new Int8Array()));
+assert.equal('Uint8Array', whichTypedArray(new Uint8Array()));
+assert.equal('Uint8ClampedArray', whichTypedArray(new Uint8ClampedArray()));
+assert.equal('Int16Array', whichTypedArray(new Int16Array()));
+assert.equal('Uint16Array', whichTypedArray(new Uint16Array()));
+assert.equal('Int32Array', whichTypedArray(new Int32Array()));
+assert.equal('Uint32Array', whichTypedArray(new Uint32Array()));
+assert.equal('Float32Array', whichTypedArray(new Float32Array()));
+assert.equal('Float64Array', whichTypedArray(new Float64Array()));
+assert.equal('BigInt64Array', whichTypedArray(new BigInt64Array()));
+assert.equal('BigUint64Array', whichTypedArray(new BigUint64Array()));
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Tests
+Simply clone the repo, `npm install`, and run `npm test`
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+[package-url]: https://npmjs.org/package/which-typed-array
+[npm-version-svg]: https://versionbadg.es/inspect-js/which-typed-array.svg
+[deps-svg]: https://david-dm.org/inspect-js/which-typed-array.svg
+[deps-url]: https://david-dm.org/inspect-js/which-typed-array
+[dev-deps-svg]: https://david-dm.org/inspect-js/which-typed-array/dev-status.svg
+[dev-deps-url]: https://david-dm.org/inspect-js/which-typed-array#info=devDependencies
+[npm-badge-png]: https://nodei.co/npm/which-typed-array.png?downloads=true&stars=true
+[license-image]: https://img.shields.io/npm/l/which-typed-array.svg
+[license-url]: LICENSE
+[downloads-image]: https://img.shields.io/npm/dm/which-typed-array.svg
+[downloads-url]: https://npm-stat.com/charts.html?package=which-typed-array
+[codecov-image]: https://codecov.io/gh/inspect-js/which-typed-array/branch/main/graphs/badge.svg
+[codecov-url]: https://app.codecov.io/gh/inspect-js/which-typed-array/
+[actions-image]: https://img.shields.io/github/check-runs/inspect-js/which-typed-array/main
+[actions-url]: https://github.com/inspect-js/which-typed-array/actions

@@ -1,0 +1,394 @@
+/* VideoIntro.module.css */
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  overflow: hidden;
+  background: #0a0704;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Background ambient blur layer ─────────────────────────────── */
+.bgVideo {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  filter: blur(48px) saturate(1.4) brightness(0.35);
+  transform: scale(1.1);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── Gradient vignette overlays ─────────────────────────────────── */
+.gradientOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 70% 80% at 50% 50%, transparent 30%, rgba(6, 4, 2, 0.55) 100%),
+    linear-gradient(to bottom,
+      rgba(6, 4, 2, 0.72) 0%,
+      transparent 18%,
+      transparent 65%,
+      rgba(6, 4, 2, 0.85) 100%
+    ),
+    linear-gradient(to right,
+      rgba(6, 4, 2, 0.6) 0%,
+      transparent 28%,
+      transparent 72%,
+      rgba(6, 4, 2, 0.6) 100%
+    );
+}
+
+/* ── Foreground video ───────────────────────────────────────────── */
+.fgVideo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  z-index: 3;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.fgVideo.loaded {
+  opacity: 1;
+}
+
+/* ── Three.js canvas sits above fg video (z-index: 4) ─────────── */
+
+/* ── Content overlay ────────────────────────────────────────────── */
+.content {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  padding: 0 7vw;
+  pointer-events: none;
+}
+
+.tagline {
+  font-family: 'DM Mono', 'Fira Mono', monospace;
+  font-size: clamp(0.62rem, 1vw, 0.78rem);
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #e8a04a;
+  opacity: 0;
+  transform: translateY(14px);
+  margin-bottom: 1.1rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.tagline::before {
+  content: '';
+  display: inline-block;
+  width: 28px;
+  height: 1px;
+  background: #e8a04a;
+  opacity: 0.7;
+}
+
+.nameWrapper {
+  display: flex;
+  flex-direction: column;
+  line-height: 0.88;
+  margin-bottom: 1.8rem;
+}
+
+.firstName {
+  font-family: 'Bebas Neue', 'Anton', sans-serif;
+  font-size: clamp(5rem, 12vw, 11rem);
+  font-weight: 400;
+  color: #f5ede0;
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(30px);
+  text-shadow:
+    0 0 80px rgba(232, 160, 74, 0.25),
+    0 2px 40px rgba(0, 0, 0, 0.8);
+}
+
+.lastName {
+  font-family: 'Bebas Neue', 'Anton', sans-serif;
+  font-size: clamp(5rem, 12vw, 11rem);
+  font-weight: 400;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(245, 237, 224, 0.45);
+  letter-spacing: -0.02em;
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.roles {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.roleItem {
+  font-family: 'DM Sans', 'Helvetica Neue', sans-serif;
+  font-size: clamp(0.78rem, 1.3vw, 1rem);
+  color: rgba(245, 237, 224, 0.65);
+  letter-spacing: 0.06em;
+  font-weight: 300;
+}
+
+.roleItem span {
+  color: #e8a04a;
+  font-weight: 500;
+}
+
+.divider {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, #e8a04a, transparent);
+  margin: 1.4rem 0;
+  opacity: 0;
+}
+
+/* ── Controls ────────────────────────────────────────────────────── */
+.controls {
+  position: absolute;
+  bottom: 2.5rem;
+  right: 2.5rem;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.65rem;
+  pointer-events: all;
+}
+
+.glassBtn {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  color: rgba(255, 255, 255, 0.88);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.25s ease, border-color 0.25s ease, transform 0.2s ease;
+  pointer-events: all;
+  box-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+}
+
+.glassBtn:hover {
+  background: rgba(232, 160, 74, 0.2);
+  border-color: rgba(232, 160, 74, 0.5);
+  transform: scale(1.08);
+}
+
+.glassBtn svg {
+  width: 16px;
+  height: 16px;
+}
+
+/* ── Sound hint ─────────────────────────────────────────────────── */
+.soundHint {
+  position: absolute;
+  bottom: 2.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.45);
+  pointer-events: none;
+  transition: opacity 0.8s ease;
+}
+
+.soundHint.hidden {
+  opacity: 0;
+}
+
+.soundPulse {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e8a04a;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.4); }
+}
+
+/* ── Scroll indicator ───────────────────────────────────────────── */
+.scrollIndicator {
+  position: absolute;
+  bottom: 2.2rem;
+  left: 7vw;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  pointer-events: all;
+  transition: opacity 0.3s ease;
+}
+
+.scrollIndicator:hover {
+  opacity: 0.7;
+}
+
+.scrollLabel {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+  color: rgba(245, 237, 224, 0.4);
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+.scrollLine {
+  width: 1px;
+  height: 50px;
+  background: linear-gradient(to bottom, rgba(232, 160, 74, 0.7), transparent);
+  position: relative;
+  overflow: hidden;
+}
+
+.scrollLine::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, #e8a04a, transparent);
+  animation: scrollPulse 2.2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0% { top: -100%; }
+  100% { top: 200%; }
+}
+
+/* ── Next section ───────────────────────────────────────────────── */
+.nextSection {
+  position: relative;
+  z-index: 2;
+  min-height: 100vh;
+  background: #0a0704;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 6rem 7vw;
+}
+
+.aboutGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  max-width: 1100px;
+  width: 100%;
+}
+
+.aboutLabel {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: #e8a04a;
+  margin-bottom: 1.5rem;
+}
+
+.aboutHeading {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  color: #f5ede0;
+  line-height: 0.95;
+  margin-bottom: 2rem;
+}
+
+.aboutText {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 1rem;
+  color: rgba(245, 237, 224, 0.55);
+  line-height: 1.8;
+  font-weight: 300;
+}
+
+.statGrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem;
+  align-content: start;
+  padding-top: 2.5rem;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.statNum {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(3rem, 5vw, 4rem);
+  color: #e8a04a;
+  line-height: 1;
+}
+
+.statDesc {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgba(245, 237, 224, 0.4);
+}
+
+/* ── Responsive ─────────────────────────────────────────────────── */
+@media (max-width: 768px) {
+  .content {
+    padding: 0 6vw;
+    justify-content: flex-end;
+    padding-bottom: 7rem;
+  }
+
+  .controls {
+    bottom: 1.5rem;
+    right: 1.5rem;
+  }
+
+  .soundHint {
+    bottom: 1.5rem;
+  }
+
+  .scrollIndicator {
+    display: none;
+  }
+
+  .aboutGrid {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+}
